@@ -1,0 +1,85 @@
+{
+    "exercise_id": "exercise3",
+    "title": "Score Manager",
+    "description": "Create a Unity ScoreManager script that tracks the player's score, exposes methods to add points and reset the score, uses a static instance (singleton) or a UnityEvent to broadcast score changes, and updates a UI Text or TextMeshPro element.",
+    "total_points": 100,
+    "criteria": [
+        {
+            "id": "file_exists",
+            "description": "A .cs script file is submitted",
+            "points": 5,
+            "check": "file_exists",
+            "value": "*.cs"
+        },
+        {
+            "id": "using_unityengine",
+            "description": "Script imports UnityEngine namespace",
+            "points": 5,
+            "check": "has_using",
+            "value": "UnityEngine",
+            "hint": "Add 'using UnityEngine;' at the top of the file."
+        },
+        {
+            "id": "inherits_monobehaviour",
+            "description": "Class inherits from MonoBehaviour",
+            "points": 10,
+            "check": "inherits_from",
+            "value": "MonoBehaviour",
+            "hint": "Declare your class as: public class ScoreManager : MonoBehaviour"
+        },
+        {
+            "id": "has_score_field",
+            "description": "An integer score field is declared",
+            "points": 10,
+            "check": "contains_pattern",
+            "value": "\\bint\\b.*\\bscore\\b",
+            "hint": "Declare: private int score = 0;"
+        },
+        {
+            "id": "has_add_score",
+            "description": "An AddScore (or AddPoints) method is defined",
+            "points": 15,
+            "check": "contains_pattern",
+            "value": "void\\s+Add(Score|Points)\\s*\\(",
+            "hint": "Add a method: public void AddScore(int points) { score += points; }"
+        },
+        {
+            "id": "has_reset_score",
+            "description": "A ResetScore (or ResetPoints) method is defined",
+            "points": 10,
+            "check": "contains_pattern",
+            "value": "void\\s+Reset(Score|Points)\\s*\\(",
+            "hint": "Add a method: public void ResetScore() { score = 0; }"
+        },
+        {
+            "id": "has_singleton_or_event",
+            "description": "Singleton pattern (static instance) or UnityEvent is used",
+            "points": 20,
+            "check": "contains_pattern",
+            "value": "(?:static\\s+\\w+\\s+[Ii]nstance|UnityEvent)",
+            "hint": "Use: public static ScoreManager instance; or declare a UnityEvent for score changes."
+        },
+        {
+            "id": "has_ui_update",
+            "description": "UI Text or TextMeshPro is updated with the score",
+            "points": 15,
+            "check": "contains_pattern",
+            "value": "(?:scoreText|scoreUI|textMesh|TMP_Text|Text).*\\.text\\s*=",
+            "hint": "Update your UI element: scoreText.text = \"Score: \" + score;"
+        },
+        {
+            "id": "has_comments",
+            "description": "Code includes at least one comment",
+            "points": 5,
+            "check": "has_comments",
+            "hint": "Add comments with // or /* */ to explain your code."
+        },
+        {
+            "id": "has_namespace",
+            "description": "Code is organized within a namespace",
+            "points": 5,
+            "check": "has_namespace",
+            "hint": "Wrap your class in a namespace: namespace MyGame { ... }"
+        }
+    ]
+}

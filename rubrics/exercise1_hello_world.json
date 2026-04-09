@@ -1,0 +1,62 @@
+{
+    "exercise_id": "exercise1",
+    "title": "Hello Unity World",
+    "description": "Create a basic Unity MonoBehaviour script that prints a message to the console when the scene starts and updates every frame.",
+    "total_points": 100,
+    "criteria": [
+        {
+            "id": "file_exists",
+            "description": "A .cs script file is submitted",
+            "points": 5,
+            "check": "file_exists",
+            "value": "*.cs"
+        },
+        {
+            "id": "using_unityengine",
+            "description": "Script imports UnityEngine namespace",
+            "points": 10,
+            "check": "has_using",
+            "value": "UnityEngine",
+            "hint": "Add 'using UnityEngine;' at the top of the file."
+        },
+        {
+            "id": "inherits_monobehaviour",
+            "description": "Class inherits from MonoBehaviour",
+            "points": 20,
+            "check": "inherits_from",
+            "value": "MonoBehaviour",
+            "hint": "Declare your class as: public class YourClass : MonoBehaviour"
+        },
+        {
+            "id": "has_start",
+            "description": "Start() method is defined",
+            "points": 20,
+            "check": "has_method",
+            "value": "Start",
+            "hint": "Add: void Start() { ... }"
+        },
+        {
+            "id": "has_update",
+            "description": "Update() method is defined",
+            "points": 20,
+            "check": "has_method",
+            "value": "Update",
+            "hint": "Add: void Update() { ... }"
+        },
+        {
+            "id": "has_debug_log",
+            "description": "Debug.Log() is called somewhere in the script",
+            "points": 15,
+            "check": "contains_pattern",
+            "value": "Debug\\.Log\\s*\\(",
+            "hint": "Use Debug.Log(\"Hello, Unity World!\"); inside Start()."
+        },
+        {
+            "id": "has_comments",
+            "description": "Code includes at least one comment",
+            "points": 10,
+            "check": "has_comments",
+            "hint": "Add comments with // or /* */ to explain your code."
+        }
+    ]
+}

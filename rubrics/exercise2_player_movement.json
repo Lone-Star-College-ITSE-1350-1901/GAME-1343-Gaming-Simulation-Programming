@@ -1,0 +1,78 @@
+{
+    "exercise_id": "exercise2",
+    "title": "Player Movement Controller",
+    "description": "Create a Unity script that moves a player character using keyboard input (WASD or arrow keys), applies a configurable speed, and uses a Rigidbody or Transform for movement.",
+    "total_points": 100,
+    "criteria": [
+        {
+            "id": "file_exists",
+            "description": "A .cs script file is submitted",
+            "points": 5,
+            "check": "file_exists",
+            "value": "*.cs"
+        },
+        {
+            "id": "using_unityengine",
+            "description": "Script imports UnityEngine namespace",
+            "points": 5,
+            "check": "has_using",
+            "value": "UnityEngine",
+            "hint": "Add 'using UnityEngine;' at the top of the file."
+        },
+        {
+            "id": "inherits_monobehaviour",
+            "description": "Class inherits from MonoBehaviour",
+            "points": 10,
+            "check": "inherits_from",
+            "value": "MonoBehaviour",
+            "hint": "Declare your class as: public class PlayerController : MonoBehaviour"
+        },
+        {
+            "id": "has_speed_field",
+            "description": "A 'speed' (or 'Speed') field or SerializeField is present",
+            "points": 10,
+            "check": "contains_pattern",
+            "value": "\\bspeed\\b",
+            "hint": "Declare: public float speed = 5f;  or use [SerializeField] private float speed = 5f;"
+        },
+        {
+            "id": "has_input_getaxis",
+            "description": "Input.GetAxis() or Input.GetAxisRaw() is used for movement",
+            "points": 20,
+            "check": "contains_pattern",
+            "value": "Input\\.GetAxis(Raw)?\\s*\\(",
+            "hint": "Use Input.GetAxis(\"Horizontal\") and Input.GetAxis(\"Vertical\")."
+        },
+        {
+            "id": "has_movement",
+            "description": "Movement applied via Transform.Translate, Rigidbody, or CharacterController",
+            "points": 20,
+            "check": "contains_pattern",
+            "value": "(?:transform\\.Translate|rigidbody\\.|rb\\.|characterController\\.|cc\\.)",
+            "hint": "Apply movement: transform.Translate(moveDir * speed * Time.deltaTime);"
+        },
+        {
+            "id": "has_update",
+            "description": "Update() or FixedUpdate() method is defined",
+            "points": 15,
+            "check": "contains_pattern",
+            "value": "void\\s+(Update|FixedUpdate)\\s*\\(",
+            "hint": "Player input should be handled in Update() or FixedUpdate()."
+        },
+        {
+            "id": "has_time_deltatime",
+            "description": "Time.deltaTime is used for frame-rate independent movement",
+            "points": 10,
+            "check": "contains_pattern",
+            "value": "Time\\.deltaTime",
+            "hint": "Multiply movement by Time.deltaTime for consistent speed across frame rates."
+        },
+        {
+            "id": "has_comments",
+            "description": "Code includes at least one comment",
+            "points": 5,
+            "check": "has_comments",
+            "hint": "Add comments with // or /* */ to explain your code."
+        }
+    ]
+}
